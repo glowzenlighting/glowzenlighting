@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glowzen Lighting | Vedhika Enterprises — LED Manufacturing &amp; Trading</title>
+<meta name="description" content="Vedhika Enterprises (Glowzen Lighting) — manufacturer and trader of LED bulbs, tube lights, panel lights, street lights, COB lights, track lights, flood lights and fancy lights. Based in Najafgarh, Delhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7eee1;
+    --bg-panel:#f1e6d3;
+    --bg-panel-2:#ece0c8;
+    --line:#e0d0ab;
+    --text:#1e2a45;
+    --text-muted:#726a56;
+    --glow:#c1943c;
+    --glow-dim:#e2cd9a;
+    --cool:#1e2a45;
+    --cool-dim:#c7cddb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--glow); color:#fdf9f0;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(247,238,225,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-logo{height:64px; width:auto; display:block; flex-shrink:0; mix-blend-mode:multiply;}
+  .brand-name{font-weight:700; font-size:1.05rem; letter-spacing:0.02em;}
+  .brand-sub{font-size:0.65rem; color:var(--text-muted); letter-spacing:0.14em; text-transform:uppercase; margin-top:-2px;}
+  .nav-links{display:flex; gap:36px; font-size:0.92rem;}
+  .nav-links a{color:var(--text-muted); transition:color 0.2s;}
+  .nav-links a:hover{color:var(--glow);}
+  .nav-cta{
+    background:var(--glow); color:#1a1204; padding:10px 20px; border-radius:3px;
+    font-weight:600; font-size:0.88rem; transition:box-shadow 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover{box-shadow:0 0 24px rgba(255,178,56,0.55); transform:translateY(-1px);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer;}
+
+  @media (max-width:840px){
+    .nav-links{
+      position:fixed; top:70px; left:0; right:0; bottom:0;
+      background:var(--bg); flex-direction:column; gap:0;
+      padding:20px 28px; transform:translateX(100%); transition:transform 0.3s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{padding:16px 0; border-bottom:1px solid var(--line); font-size:1.1rem;}
+    .nav-cta{margin-top:20px; text-align:center;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding:140px 0 80px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute; top:8%; right:-10%;
+    width:640px; height:640px; border-radius:50%;
+    background:radial-gradient(circle, rgba(193,148,60,0.30) 0%, rgba(193,148,60,0.10) 40%, transparent 70%);
+    filter:blur(10px);
+    animation:pulse 6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .hero-glow2{
+    position:absolute; bottom:-15%; left:-8%;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(30,42,69,0.06) 0%, transparent 70%);
+    filter:blur(10px);
+    animation:pulse 7s ease-in-out infinite 1s;
+    pointer-events:none;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.7; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.08);}
+  }
+  .hero-content{position:relative; z-index:2; max-width:760px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    color:var(--glow); letter-spacing:0.1em; text-transform:uppercase;
+    border:1px solid var(--glow-dim); padding:6px 14px; border-radius:20px;
+    margin-bottom:28px;
+  }
+  .eyebrow-dot{width:6px; height:6px; border-radius:50%; background:var(--glow); box-shadow:0 0 8px var(--glow);}
+  h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.2rem);
+    font-weight:700; line-height:1.06;
+    margin-bottom:26px;
+  }
+  h1 .accent{
+    background:linear-gradient(90deg, #9c6d1e, var(--glow));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    font-size:1.12rem; color:var(--text-muted); max-width:560px; margin-bottom:38px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--glow); color:#1a1204; padding:15px 30px; border-radius:3px;
+    font-weight:600; font-size:0.95rem; display:inline-flex; align-items:center; gap:10px;
+    transition:box-shadow 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover{box-shadow:0 0 30px rgba(255,178,56,0.5); transform:translateY(-2px);}
+  .btn-secondary{
+    border:1px solid var(--line); color:var(--text); padding:15px 30px; border-radius:3px;
+    font-weight:500; font-size:0.95rem; transition:border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover{border-color:var(--cool); color:var(--cool);}
+
+  .hero-stats{
+    display:flex; gap:44px; margin-top:64px; flex-wrap:wrap;
+  }
+  .stat-num{font-family:'Space Grotesk',sans-serif; font-size:1.7rem; font-weight:700; color:var(--text);}
+  .stat-label{font-size:0.8rem; color:var(--text-muted); margin-top:2px;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:100px 0;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--cool);
+    letter-spacing:0.14em; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  .section-title{font-size:clamp(1.7rem, 3.4vw, 2.5rem); font-weight:700; max-width:640px; margin-bottom:18px;}
+  .section-desc{color:var(--text-muted); max-width:600px; font-size:1.02rem;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start; margin-top:48px;}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr; gap:40px;}}
+  .about-text p{color:var(--text-muted); margin-bottom:16px;}
+  .gst-badge{
+    display:inline-flex; align-items:center; gap:10px; margin-top:8px;
+    border:1px solid var(--line); border-left:3px solid var(--glow);
+    background:var(--bg-panel-2); padding:14px 18px; border-radius:2px;
+  }
+  .gst-label{font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;}
+  .gst-value{font-family:'IBM Plex Mono',monospace; font-size:0.95rem; color:var(--text);}
+  .about-facts{display:flex; flex-direction:column; gap:0;}
+  .fact-row{
+    display:flex; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .fact-row:first-child{padding-top:0;}
+  .fact-label{color:var(--text-muted); font-size:0.92rem;}
+  .fact-value{font-weight:600; text-align:right; font-size:0.92rem;}
+
+  /* ---------- PRODUCTS ---------- */
+  .products-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); margin-top:56px; border:1px solid var(--line);
+  }
+  @media (max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.products-grid{grid-template-columns:1fr;}}
+  .product-card{
+    background:var(--bg); padding:34px 26px; position:relative; overflow:hidden;
+    transition:background 0.3s;
+  }
+  .product-card:hover{background:var(--bg-panel);}
+  .product-card::before{
+    content:''; position:absolute; top:-40%; right:-40%; width:140px; height:140px;
+    border-radius:50%; background:radial-gradient(circle, rgba(255,178,56,0.0) 0%, transparent 70%);
+    transition:background 0.4s;
+  }
+  .product-card:hover::before{background:radial-gradient(circle, rgba(255,178,56,0.22) 0%, transparent 70%);}
+  .product-icon{
+    width:44px; height:44px; margin-bottom:20px; color:var(--glow);
+    filter:drop-shadow(0 0 0 transparent); transition:filter 0.3s;
+    position:relative; z-index:1;
+  }
+  .product-card:hover .product-icon{filter:drop-shadow(0 0 8px rgba(255,178,56,0.6));}
+  .product-icon svg{width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.4;}
+  .product-name{font-weight:600; font-size:1.02rem; margin-bottom:8px; position:relative; z-index:1;}
+  .product-desc{font-size:0.86rem; color:var(--text-muted); position:relative; z-index:1;}
+
+  /* ---------- WHY US ---------- */
+  .why-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:40px; margin-top:52px;
+  }
+  @media (max-width:760px){.why-grid{grid-template-columns:1fr;}}
+  .why-item{display:flex; gap:20px;}
+  .why-num{
+    font-family:'Space Grotesk',sans-serif; font-size:0.85rem; color:var(--glow);
+    border:1px solid var(--glow-dim); border-radius:50%; width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+  }
+  .why-item h3{font-size:1.08rem; margin-bottom:8px;}
+  .why-item p{color:var(--text-muted); font-size:0.92rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--bg-panel); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:52px;}
+  @media (max-width:840px){.contact-grid{grid-template-columns:1fr; gap:40px;}}
+  .contact-card{
+    background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:28px;
+  }
+  .contact-row{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); align-items:flex-start;}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-icon{width:20px; height:20px; color:var(--cool); flex-shrink:0; margin-top:2px;}
+  .contact-icon svg{width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.6;}
+  .contact-label{font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.09em; margin-bottom:4px;}
+  .contact-value{font-size:0.98rem;}
+  .contact-value a{color:var(--text); border-bottom:1px solid var(--line); transition:color 0.2s, border-color 0.2s;}
+  .contact-value a:hover{color:var(--glow); border-color:var(--glow);}
+  .quote-form{display:flex; flex-direction:column; gap:14px;}
+  .quote-form input, .quote-form textarea{
+    background:var(--bg); border:1px solid var(--line); color:var(--text);
+    padding:14px 16px; border-radius:3px; font-family:'IBM Plex Sans',sans-serif; font-size:0.94rem;
+  }
+  .quote-form input:focus, .quote-form textarea:focus{outline:2px solid var(--text); border-color:var(--glow);}
+  .quote-form textarea{resize:vertical; min-height:100px;}
+  .quote-note{font-size:0.82rem; color:var(--text-muted); margin-top:-4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0 30px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px;}
+  .footer-brand{max-width:340px;}
+  .footer-brand p{color:var(--text-muted); font-size:0.88rem; margin-top:10px;}
+  .footer-copy{color:var(--text-muted); font-size:0.8rem; margin-top:36px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .footer-links{display:flex; gap:30px; font-size:0.9rem;}
+  .footer-links a{color:var(--text-muted); transition:color 0.2s;}
+  .footer-links a:hover{color:var(--glow);}
+
+  .fade-in{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .fade-in.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="brand">
+      <img src="glowzen-logo.png" alt="Glowzen Lighting" class="brand-logo">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta" style="display:none;" id="mobileCta">Get a Quote</a>
+    </div>
+    <a href="#contact" class="nav-cta" id="desktopCta">Get a Quote</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Manufacturer &amp; Trader · Delhi NCR</span>
+      <h1>We make <span class="accent">light</span>, every kind of it.</h1>
+      <p class="hero-sub">Vedhika Enterprises manufactures and supplies LED bulbs, tube lights, panel lights, street lights, COB lights, track lights, flood lights and fancy lights — for homes, shops, offices and public spaces across Delhi NCR.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request a Quote →</a>
+        <a href="#products" class="btn-secondary">See Products</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Light Categories</div>
+        </div>
+        <div>
+          <div class="stat-num">GST</div>
+          <div class="stat-label">Registered Business</div>
+        </div>
+        <div>
+          <div class="stat-num">B2B</div>
+          <div class="stat-label">&amp; Retail Supply</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <span class="section-tag">About Us</span>
+    <h2 class="section-title">A Delhi-based lighting house, built on both ends of the supply chain</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Vedhika Enterprises operates as Glowzen Lighting — manufacturing select LED lighting products and trading a full catalogue of fittings, so customers get factory pricing on core items and one-stop sourcing for everything else.</p>
+        <p>Based out of Najafgarh, we serve electricians, contractors, retailers and direct customers across Delhi NCR with everyday LED bulbs as well as project-scale supply for street lighting and commercial fit-outs.</p>
+        <div class="gst-badge">
+          <div>
+            <div class="gst-label">GSTIN</div>
+            <div class="gst-value">07JFRPS6760G1ZK</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-facts">
+        <div class="fact-row"><span class="fact-label">Business Type</span><span class="fact-value">Manufacturing &amp; Trading</span></div>
+        <div class="fact-row"><span class="fact-label">Category</span><span class="fact-value">LED &amp; Decorative Lighting</span></div>
+        <div class="fact-row"><span class="fact-label">Base Location</span><span class="fact-value">Najafgarh, New Delhi</span></div>
+        <div class="fact-row"><span class="fact-label">Supply</span><span class="fact-value">Retail &amp; Bulk / Project</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <span class="section-tag">Our Range</span>
+    <h2 class="section-title">Every fitting, under one roof</h2>
+    <p class="section-desc">From a single bulb for the home to full lighting for a street — here's what we manufacture and supply.</p>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 21h6M10 24h4"/><path d="M9.5 16.5c-1-1-1.5-2-1.5-3.5 0-2.2 1.8-4 4-4s4 1.8 4 4c0 1.5-.5 2.5-1.5 3.5"/></svg></div>
+        <div class="product-name">LED Bulb</div>
+        <div class="product-desc">Everyday energy-saving bulbs for home and office use.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="2" y="10" width="20" height="4" rx="1.5"/><path d="M4 10V8M20 10V8M4 14v2M20 14v2"/></svg></div>
+        <div class="product-name">Tube Light</div>
+        <div class="product-desc">Slim LED tubes giving bright, uniform, flicker-free glow.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <div class="product-name">Concealed Light</div>
+        <div class="product-desc">Recessed ceiling lights built for false ceilings.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <div class="product-name">Panel Light</div>
+        <div class="product-desc">Flat, glare-free lighting for offices and showrooms.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M12 9a4 4 0 0 1 4 4c0 2-1.5 3-1.5 5h-5c0-2-1.5-3-1.5-5a4 4 0 0 1 4-4z"/><path d="M9 21h6"/></svg></div>
+        <div class="product-name">Street Light</div>
+        <div class="product-desc">Weatherproof, high-output lighting for roads and campuses.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <div class="product-name">COB Light</div>
+        <div class="product-desc">High-intensity Chip-on-Board spotlights for focused output.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><circle cx="8" cy="6" r="0.8" fill="currentColor"/><circle cx="16" cy="6" r="0.8" fill="currentColor"/><path d="M8 6v3l-3 5h6l-3-5"/><path d="M16 6v3l-3 5h6l-3-5"/></svg></div>
+        <div class="product-name">Track Light</div>
+        <div class="product-desc">Adjustable spotlighting for retail and display windows.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="9" rx="1.5"/><path d="M9 17v2M15 17v2M7 8V6a5 5 0 0 1 10 0v2"/></svg></div>
+        <div class="product-name">Flood Light</div>
+        <div class="product-desc">Wide-area outdoor lighting for grounds and facades.</div>
+      </div>
+
+    </div>
+
+    <p class="section-desc" style="margin-top:36px;">We also supply <strong style="color:var(--text);">fancy &amp; decorative lights</strong> for homes, shops and celebrations — ask us for the current catalogue.</p>
+  </div>
+</section>
+
+<section id="why" style="background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <span class="section-tag">Why Vedhika Enterprises</span>
+    <h2 class="section-title">Built for both the shopkeeper and the contractor</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">M</div>
+        <div><h3>Manufacturer &amp; Trader</h3><p>Core LED products made in-house; full catalogue traded — so pricing stays competitive across the range.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">B</div>
+        <div><h3>Bulk &amp; Retail Supply</h3><p>Single-piece orders for a home, or full project quantities for streets and commercial sites.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">D</div>
+        <div><h3>Delhi NCR Based</h3><p>Operating out of Najafgarh with fast local dispatch across the capital region.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">G</div>
+        <div><h3>GST Registered</h3><p>Proper billing for business, retail and government/institutional orders.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Talk to us about your lighting requirement</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value"><a href="tel:+918368868690">+91 83688 68690</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg></div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:glowzenlighting@gmail.com">glowzenlighting@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Plot No. 33, Ekta Vihar, Rajiv Vihar, Behind New Anaj Mandi, Najafgarh, Delhi – 110043</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></div>
+          <div>
+            <div class="contact-label">GSTIN</div>
+            <div class="contact-value mono">07JFRPS6760G1ZK</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="quote-form" onsubmit="return false;">
+        <input type="text" placeholder="Your name" required>
+        <input type="tel" placeholder="Phone number" required>
+        <input type="text" placeholder="Product needed (e.g. Street Light)">
+        <textarea placeholder="Tell us the quantity and where it's for"></textarea>
+        <button type="submit" class="btn-primary" style="border:none; cursor:pointer;">Send Enquiry</button>
+        <p class="quote-note">Or just call/WhatsApp us directly at +91 83688 68690.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="glowzen-logo.png" alt="Glowzen Lighting" style="height:80px; width:auto; display:block; mix-blend-mode:multiply;">
+        <p>Manufacturing &amp; trading LED bulbs, tube lights, panel lights, street lights, COB lights, track lights, flood lights &amp; fancy lights.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <span>© <span id="year"></span> Vedhika Enterprises. All rights reserved.</span>
+      <span>GSTIN: 07JFRPS6760G1ZK</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('section').forEach(sec => {
+    sec.classList.add('fade-in');
+    observer.observe(sec);
+  });
+</script>
+
+</body>
+</html>
